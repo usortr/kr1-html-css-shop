@@ -1,59 +1,241 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Контактная информация учебного интернет-магазина.">
-  <title>Контакты — Учебный интернет-магазин</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="Контакты, форма обратной связи и ответы на частые вопросы SpruceMarket.">
+  <title>Контакты — SpruceMarket</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/custom.css">
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="contacts.html">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Контакты</span>
-    </nav>
-
-    <section class="section">
-      <h1>Контакты</h1>
-      <p>Здесь размещается контактная информация учебного интернет-магазина.</p>
-      <ul>
-        <li>Телефон: +7 (900) 000-00-00</li>
-        <li>E-mail: info@example.com</li>
-        <li>Адрес: г. Москва, учебный проект</li>
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm site-navbar" aria-label="Основная навигация">
+  <div class="container">
+    <a class="navbar-brand site-navbar__brand" href="index.html">
+      <i class="bi bi-bag-heart-fill me-2"></i>SpruceMarket
+    </a>
+    <button class="navbar-toggler site-navbar__toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar" aria-expanded="false" aria-label="Открыть меню">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item"><a class="nav-link site-navbar__link" href="index.html">Главная</a></li>
+        <li class="nav-item"><a class="nav-link site-navbar__link" href="catalog.html">Каталог</a></li>
+        <li class="nav-item"><a class="nav-link site-navbar__link" href="contacts.html">Контакты</a></li>
+        <li class="nav-item ms-lg-3">
+          <a class="nav-link site-navbar__cart d-flex align-items-center" href="order.html" aria-label="Корзина">
+            <i class="bi bi-cart3 fs-5"></i>
+            <span id="cart-count" class="badge rounded-pill bg-danger ms-1" style="display: none;">0</span>
+          </a>
+        </li>
       </ul>
-    </section>
+    </div>
+  </div>
+</nav>
 
-    <section class="section" id="feedback">
-      <h2>Обратная связь</h2>
-      <p>Для отправки заявки используйте форму в модальном окне на главной странице.</p>
-      <a class="button button--secondary" href="index.html#contacts">Перейти к форме</a>
-    </section>
-  </main>
+<main class="container my-4">
+  <nav aria-label="Хлебные крошки" class="mb-4">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none breadcrumbs__link">Главная</a></li>
+      <li class="breadcrumb-item active breadcrumbs__current" aria-current="page">Контакты</li>
+    </ol>
+  </nav>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
-  </footer>
+  <h1 class="h3 fw-bold mb-4">Контакты</h1>
 
-  <button class="button button--secondary back-to-top" id="back-to-top" aria-label="Вернуться наверх">↑ Наверх</button>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <p class="text-muted mb-4">Здесь размещается контактная информация учебного интернет-магазина.</p>
 
+      <ul class="list-unstyled mb-4">
+        <li class="mb-3"><i class="bi bi-telephone me-2" style="color: var(--accent-hover);"></i>Телефон: +7 (900) 000-00-00</li>
+        <li class="mb-3"><i class="bi bi-envelope me-2" style="color: var(--accent-hover);"></i>E-mail: info@example.com</li>
+        <li class="mb-3"><i class="bi bi-geo-alt me-2" style="color: var(--accent-hover);"></i>Адрес: г. Москва, учебный проект</li>
+      </ul>
+
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#contactModal">
+        Оставить заявку
+      </button>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card">
+        <div class="card-body text-center py-5">
+          <i class="bi bi-chat-dots fs-1 d-block mb-3" style="color: var(--accent-hover);"></i>
+          <h2 class="h6">Обратная связь</h2>
+          <p class="text-muted small mb-0">
+            Задайте вопрос о товарах, доставке или работе сайта — форма откроется в отдельном окне.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ -->
+  <section class="mt-5" aria-labelledby="faq-heading">
+    <h2 class="h4 fw-bold mb-4" id="faq-heading">Часто задаваемые вопросы</h2>
+
+    <div class="faq">
+      <details class="faq__item">
+        <summary class="faq__question">Как оформить заказ на сайте?</summary>
+        <div class="faq__answer">
+          Выберите товар в каталоге, нажмите «В корзину», затем перейдите в корзину и заполните форму заказа. После отправки формы вы получите подтверждение.
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary class="faq__question">Сколько стоит доставка?</summary>
+        <div class="faq__answer">
+          Доставка по России рассчитывается индивидуально при оформлении заказа. В учебном проекте стоимость доставки не взимается.
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary class="faq__question">Можно ли вернуть товар?</summary>
+        <div class="faq__answer">
+          Да, в течение 14 дней с момента получения, при сохранении товарного вида и упаковки. Для возврата свяжитесь с нами по телефону или электронной почте.
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary class="faq__question">Как узнать статус заказа?</summary>
+        <div class="faq__answer">
+          После оформления заказа мы отправляем уведомление на указанный e-mail. Также статус можно уточнить по телефону горячей линии.
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary class="faq__question">Есть ли гарантия на товары?</summary>
+        <div class="faq__answer">
+          На все товары действует гарантия производителя от 6 месяцев до 3 лет — точный срок указан в характеристиках товара.
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary class="faq__question">Можно ли оплатить заказ при получении?</summary>
+        <div class="faq__answer">
+          Да, доступна оплата наличными или картой при получении в пункте выдачи. Также можно оплатить онлайн при оформлении заказа.
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary class="faq__question">Как связаться с поддержкой?</summary>
+        <div class="faq__answer">
+          Позвоните по телефону +7 (900) 000-00-00 или напишите на info@example.com. Мы отвечаем в рабочие дни с 9:00 до 18:00.
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer py-4">
+  <div class="container text-center">
+    <p class="mb-1">&copy; 2026 SpruceMarket. Учебный проект.</p>
+    <p class="mb-0 small site-footer__text">«Фронтенд и бэкенд разработка» · Контрольная работа №2</p>
+  </div>
+</footer>
+
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true"
+     data-bs-backdrop="true" data-bs-keyboard="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="contactModalLabel">Обратная связь</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+        <form id="contact-form" data-validate data-success="Форма успешно принята" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="contact-name">Имя</label>
+            <input class="form-control" type="text" id="contact-name" name="name" minlength="2" required>
+            <div class="invalid-feedback">Введите имя: минимум 2 символа.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="contact-email">Почта</label>
+            <input class="form-control" type="email" id="contact-email" name="email" placeholder="example@mail.ru" required>
+            <div class="invalid-feedback">Введите корректный адрес почты.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="contact-phone">Телефон</label>
+            <input class="form-control" type="tel" id="contact-phone" name="phone"
+                   placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
+            <div class="invalid-feedback">Формат номера: +7 (900) 000-00-00</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="contact-comment">Комментарий (текст заявки)</label>
+            <textarea class="form-control" id="contact-comment" name="comment" rows="3" minlength="10" required></textarea>
+            <div class="invalid-feedback">Опишите вопрос: минимум 10 символов.</div>
+          </div>
+
+          <!-- НОВОЕ: оценка сайта -->
+          <div class="mb-3">
+            <span class="form-label d-block">Оцените удобство сайта</span>
+            <div class="rating" id="contact-rating" role="radiogroup" aria-label="Оценка удобства сайта от 1 до 5">
+              <button type="button" class="rating__star" data-value="1" role="radio" aria-checked="false" aria-label="1 из 5">
+                <i class="bi bi-star-fill"></i>
+              </button>
+              <button type="button" class="rating__star" data-value="2" role="radio" aria-checked="false" aria-label="2 из 5">
+                <i class="bi bi-star-fill"></i>
+              </button>
+              <button type="button" class="rating__star" data-value="3" role="radio" aria-checked="false" aria-label="3 из 5">
+                <i class="bi bi-star-fill"></i>
+              </button>
+              <button type="button" class="rating__star" data-value="4" role="radio" aria-checked="false" aria-label="4 из 5">
+                <i class="bi bi-star-fill"></i>
+              </button>
+              <button type="button" class="rating__star" data-value="5" role="radio" aria-checked="false" aria-label="5 из 5">
+                <i class="bi bi-star-fill"></i>
+              </button>
+            </div>
+            <input type="hidden" id="contact-rating-value" name="rating" value="">
+            <p class="rating__hint" id="contact-rating-hint" aria-live="polite"></p>
+          </div>
+
+          <!-- НОВОЕ: источник -->
+          <div class="mb-3">
+            <span class="form-label d-block">Как вы о нас узнали?</span>
+            <div class="chips" id="contact-source" role="group" aria-label="Как вы о нас узнали">
+              <button type="button" class="chips__item" data-value="search">Поиск</button>
+              <button type="button" class="chips__item" data-value="social">Соцсети</button>
+              <button type="button" class="chips__item" data-value="friends">Друзья</button>
+              <button type="button" class="chips__item" data-value="ads">Реклама</button>
+              <button type="button" class="chips__item" data-value="random">Случайно</button>
+            </div>
+            <input type="hidden" id="contact-source-value" name="source" value="">
+          </div>
+
+          <div class="mb-3 form-check">
+            <input class="form-check-input" type="checkbox" id="contact-agreement" name="agreement" required>
+            <label class="form-check-label" for="contact-agreement">Согласен на обработку персональных данных</label>
+            <div class="invalid-feedback">Необходимо ваше согласие.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Отправить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="back-to-top" id="backToTop" aria-label="Наверх"><i class="bi bi-arrow-up"></i></button>
+
+<div class="toast-container">
+  <div id="app-toast" class="toast" role="alert" aria-live="polite" aria-atomic="true">
+    <div class="d-flex align-items-center">
+      <div class="toast-body"><i class="bi bi-check2-circle me-2"></i><span id="app-toast-text"></span></div>
+      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

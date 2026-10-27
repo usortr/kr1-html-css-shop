@@ -1,98 +1,130 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Страница оформления заявки в учебном интернет-магазине.">
-  <title>Оформление заявки — Учебный интернет-магазин</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+  <meta name="description" content="Корзина и оформление заказа в SpruceMarket.">
+  <title>Корзина — SpruceMarket</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/custom.css">
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
+  <nav class="navbar navbar-expand-lg fixed-top shadow-sm site-navbar" aria-label="Основная навигация">
+    <div class="container">
+      <a class="navbar-brand site-navbar__brand" href="index.html">
+        <i class="bi bi-bag-heart-fill me-2"></i>SpruceMarket
+      </a>
+      <button class="navbar-toggler site-navbar__toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+              aria-controls="mainNavbar" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link site-navbar__link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link site-navbar__link" href="catalog.html">Каталог</a></li>
+          <li class="nav-item"><a class="nav-link site-navbar__link" href="contacts.html">Контакты</a></li>
+          <li class="nav-item ms-lg-3">
+            <a class="nav-link site-navbar__cart d-flex align-items-center" href="order.html" aria-label="Корзина">
+              <i class="bi bi-cart3 fs-5"></i>
+              <span id="cart-count" class="badge rounded-pill bg-danger ms-1" style="display: none;">0</span>
+            </a>
+          </li>
         </ul>
-      </nav>
+      </div>
     </div>
-  </header>
+  </nav>
 
-  <main>
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Оформление заявки</span>
+  <main class="container my-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none breadcrumbs__link">Главная</a></li>
+        <li class="breadcrumb-item active breadcrumbs__current">Корзина</li>
+      </ol>
     </nav>
 
-    <section class="section order-page-section">
-      <h1>Оформление заявки</h1>
-      <p>Заполните форму ниже, и мы свяжемся с вами для уточнения деталей.</p>
+    <h1 class="h3 fw-bold mb-4">Корзина и оформление заказа</h1>
 
-      <form class="order-form order-form--full" id="order-form" action="#" method="post" novalidate>
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-name">Имя</label>
-          <input class="order-form__input" id="order-name" name="name" type="text" placeholder="Введите ваше имя" minlength="2" autocomplete="given-name" required>
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <h2 class="h5 mb-3">Товары в корзине</h2>
+        <div id="cart-list">
+          <!-- Товары генерируются через JavaScript -->
         </div>
-
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-email">E-mail</label>
-          <input class="order-form__input" id="order-email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <span class="fw-bold">Итого:</span>
+          <span class="product-card__price fs-4" id="cart-total">0 ₽</span>
         </div>
+      </div>
 
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-phone">Телефон</label>
-          <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
-          <small>Формат: +7 (900) 000-00-00</small>
-        </div>
-
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-topic">Тема заявки</label>
-          <select class="order-form__select" id="order-topic" name="topic" required>
-            <option value="">Выберите тему</option>
-            <option value="product">Заказ товара</option>
-            <option value="consultation">Консультация</option>
-          </select>
-        </div>
-
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-comment">Комментарий</label>
-          <textarea class="order-form__textarea" id="order-comment" name="comment" rows="4" placeholder="Укажите дополнительную информацию"></textarea>
-        </div>
-
-        <div class="order-form__field order-form__field--checkbox">
-          <label class="order-form__label">
-            <input id="order-agreement" name="agreement" type="checkbox" required>
-            Я согласен на обработку персональных данных
-          </label>
-        </div>
-
-        <div class="order-form__actions">
-          <button class="button button--primary" type="submit">Отправить заявку</button>
-        </div>
-      </form>
-
-      <p class="success-message" id="success-message" hidden>
-        Форма успешно отправлена! Мы свяжемся с вами в ближайшее время.
-      </p>
-    </section>
+      <div class="col-lg-5">
+        <h2 class="h5 mb-3">Данные для заказа</h2>
+        <form id="checkout-form" class="needs-validation" novalidate>
+          <div class="mb-3">
+            <label for="checkout-name" class="form-label">Имя</label>
+            <input type="text" class="form-control" id="checkout-name" required minlength="2">
+            <div class="invalid-feedback">Введите имя (минимум 2 символа).</div>
+          </div>
+          <div class="mb-3">
+            <label for="checkout-email" class="form-label">Почта</label>
+            <input type="email" class="form-control" id="checkout-email" required>
+            <div class="invalid-feedback">Введите корректный адрес почты.</div>
+          </div>
+          <div class="mb-3">
+            <label for="checkout-phone" class="form-label">Телефон</label>
+            <input type="tel" class="form-control" id="checkout-phone" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
+            <div class="invalid-feedback">Формат: +7 (900) 000-00-00</div>
+          </div>
+          <div class="mb-3">
+            <label for="checkout-pickup" class="form-label">Пункт выдачи</label>
+            <select class="form-select" id="checkout-pickup" required>
+              <option value="">Выберите пункт</option>
+              <option value="center">Москва, ул. Центральная, 1</option>
+              <option value="north">Москва, ул. Лесная, 12</option>
+              <option value="south">Москва, ул. Болотная, 7</option>
+            </select>
+            <div class="invalid-feedback">Выберите пункт выдачи.</div>
+          </div>
+          <div class="mb-3">
+            <label for="checkout-comment" class="form-label">Комментарий</label>
+            <textarea class="form-control" id="checkout-comment" rows="2"></textarea>
+          </div>
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="checkout-agreement" required>
+            <label class="form-check-label" for="checkout-agreement">Согласен на обработку персональных данных</label>
+            <div class="invalid-feedback">Необходимо ваше согласие.</div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Отправить заказ</button>
+          <p class="form-text mt-2">После отправки корзина очищается.</p>
+        </form>
+      </div>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+  <footer class="site-footer py-4">
+    <div class="container text-center">
+      <p class="mb-1">&copy; 2026 SpruceMarket. Учебный проект.</p>
+      <p class="mb-0 small site-footer__text">«Фронтенд и бэкенд разработка» · КР №2</p>
+    </div>
   </footer>
 
-  <button class="button button--secondary back-to-top" id="back-to-top" aria-label="Вернуться наверх">
-    ↑ Наверх
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Вернуться наверх">
+    <i class="bi bi-arrow-up"></i>
   </button>
 
+  <div class="toast-container">
+    <div id="successToast" class="toast align-items-center text-white border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body"><i class="bi bi-check-circle-fill me-2"></i>Заказ успешно оформлен!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
