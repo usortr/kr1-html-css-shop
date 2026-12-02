@@ -1,241 +1,252 @@
 <!DOCTYPE html>
-<html lang="ru" data-bs-theme="dark">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Контакты, форма обратной связи и ответы на частые вопросы SpruceMarket.">
+  <meta name="description" content="Контакты, форма обратной связи и ответы на частые вопросы учебного маркетплейса SpruceMarket.">
+  <meta name="theme-color" content="#141815">
   <title>Контакты — SpruceMarket</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg fixed-top shadow-sm site-navbar" aria-label="Основная навигация">
-  <div class="container">
-    <a class="navbar-brand site-navbar__brand" href="index.html">
-      <i class="bi bi-bag-heart-fill me-2"></i>SpruceMarket
-    </a>
-    <button class="navbar-toggler site-navbar__toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
-            aria-controls="mainNavbar" aria-expanded="false" aria-label="Открыть меню">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="mainNavbar">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-        <li class="nav-item"><a class="nav-link site-navbar__link" href="index.html">Главная</a></li>
-        <li class="nav-item"><a class="nav-link site-navbar__link" href="catalog.html">Каталог</a></li>
-        <li class="nav-item"><a class="nav-link site-navbar__link" href="contacts.html">Контакты</a></li>
-        <li class="nav-item ms-lg-3">
-          <a class="nav-link site-navbar__cart d-flex align-items-center" href="order.html" aria-label="Корзина">
-            <i class="bi bi-cart3 fs-5"></i>
-            <span id="cart-count" class="badge rounded-pill bg-danger ms-1" style="display: none;">0</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
 
-<main class="container my-4">
-  <nav aria-label="Хлебные крошки" class="mb-4">
-    <ol class="breadcrumb mb-0">
-      <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none breadcrumbs__link">Главная</a></li>
-      <li class="breadcrumb-item active breadcrumbs__current" aria-current="page">Контакты</li>
-    </ol>
-  </nav>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="index.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 7 10h3l-4 6h5v5h2v-5h5l-4-6h3z"/></svg>
+        SpruceMarket
+      </a>
 
-  <h1 class="h3 fw-bold mb-4">Контакты</h1>
-
-  <div class="row g-4">
-    <div class="col-lg-7">
-      <p class="text-muted mb-4">Здесь размещается контактная информация учебного интернет-магазина.</p>
-
-      <ul class="list-unstyled mb-4">
-        <li class="mb-3"><i class="bi bi-telephone me-2" style="color: var(--accent-hover);"></i>Телефон: +7 (900) 000-00-00</li>
-        <li class="mb-3"><i class="bi bi-envelope me-2" style="color: var(--accent-hover);"></i>E-mail: info@example.com</li>
-        <li class="mb-3"><i class="bi bi-geo-alt me-2" style="color: var(--accent-hover);"></i>Адрес: г. Москва, учебный проект</li>
-      </ul>
-
-      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#contactModal">
-        Оставить заявку
+      <button class="site-header__toggler" type="button" id="nav-toggle"
+              aria-controls="main-nav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="site-header__toggler-bar"></span>
+        <span class="site-header__toggler-bar"></span>
+        <span class="site-header__toggler-bar"></span>
       </button>
-    </div>
 
-    <div class="col-lg-5">
-      <div class="card">
-        <div class="card-body text-center py-5">
-          <i class="bi bi-chat-dots fs-1 d-block mb-3" style="color: var(--accent-hover);"></i>
-          <h2 class="h6">Обратная связь</h2>
-          <p class="text-muted small mb-0">
-            Задайте вопрос о товарах, доставке или работе сайта — форма откроется в отдельном окне.
-          </p>
+      <nav class="site-nav" id="main-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item">
+            <a class="site-nav__cart" href="order.html" aria-label="Корзина">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.55L20.5 8H6.2"/>
+                <circle cx="10" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+                <circle cx="17" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+              </svg>
+              <span class="site-nav__cart-label">Корзина</span>
+              <span class="site-nav__cart-count" id="cart-count" hidden>0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+        <li class="breadcrumbs__item"><span class="breadcrumbs__current" aria-current="page">Контакты</span></li>
+      </ol>
+    </nav>
+
+    <h1 class="page-title">Контакты</h1>
+
+    <div class="contacts">
+      <section class="contacts__info" aria-labelledby="contacts-title">
+        <h2 class="visually-hidden" id="contacts-title">Контактная информация</h2>
+        <p class="contacts__text">Здесь размещается контактная информация учебного интернет-магазина.</p>
+
+        <ul class="contact-list">
+          <li class="contact-list__item">
+            <svg class="icon contact-list__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>
+            <span>Телефон: <a class="contact-list__link" href="tel:+79000000000">+7 (900) 000-00-00</a></span>
+          </li>
+          <li class="contact-list__item">
+            <svg class="icon contact-list__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+            <span>E-mail: <a class="contact-list__link" href="mailto:info@example.com">info@example.com</a></span>
+          </li>
+          <li class="contact-list__item">
+            <svg class="icon contact-list__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Адрес: г. Москва, учебный проект</span>
+          </li>
+        </ul>
+
+        <div>
+          <button class="button button--primary" type="button" data-modal-open="contact-modal">Оставить заявку</button>
         </div>
-      </div>
+      </section>
+
+      <aside class="info-card">
+        <svg class="icon icon--info" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg>
+        <h2 class="info-card__title">Обратная связь</h2>
+        <p class="info-card__text">Задайте вопрос о товарах, доставке или работе сайта — форма откроется в отдельном окне.</p>
+      </aside>
     </div>
-  </div>
 
-  <!-- ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ -->
-  <section class="mt-5" aria-labelledby="faq-heading">
-    <h2 class="h4 fw-bold mb-4" id="faq-heading">Часто задаваемые вопросы</h2>
-
-    <div class="faq">
+    <section class="section" aria-labelledby="faq-heading">
+      <h2 class="section-title" id="faq-heading">Часто задаваемые вопросы</h2>
+      <div class="faq">
       <details class="faq__item">
         <summary class="faq__question">Как оформить заказ на сайте?</summary>
-        <div class="faq__answer">
-          Выберите товар в каталоге, нажмите «В корзину», затем перейдите в корзину и заполните форму заказа. После отправки формы вы получите подтверждение.
-        </div>
+        <div class="faq__answer">Выберите товар в каталоге, нажмите «В корзину», затем перейдите в корзину и заполните форму заказа. После отправки формы вы получите подтверждение.</div>
       </details>
 
       <details class="faq__item">
         <summary class="faq__question">Сколько стоит доставка?</summary>
-        <div class="faq__answer">
-          Доставка по России рассчитывается индивидуально при оформлении заказа. В учебном проекте стоимость доставки не взимается.
-        </div>
+        <div class="faq__answer">Доставка по России рассчитывается индивидуально при оформлении заказа. В учебном проекте стоимость доставки не взимается.</div>
       </details>
 
       <details class="faq__item">
         <summary class="faq__question">Можно ли вернуть товар?</summary>
-        <div class="faq__answer">
-          Да, в течение 14 дней с момента получения, при сохранении товарного вида и упаковки. Для возврата свяжитесь с нами по телефону или электронной почте.
-        </div>
+        <div class="faq__answer">Да, в течение 14 дней с момента получения, при сохранении товарного вида и упаковки. Для возврата свяжитесь с нами по телефону или электронной почте.</div>
       </details>
 
       <details class="faq__item">
         <summary class="faq__question">Как узнать статус заказа?</summary>
-        <div class="faq__answer">
-          После оформления заказа мы отправляем уведомление на указанный e-mail. Также статус можно уточнить по телефону горячей линии.
-        </div>
+        <div class="faq__answer">После оформления заказа мы отправляем уведомление на указанный e-mail. Также статус можно уточнить по телефону горячей линии.</div>
       </details>
 
       <details class="faq__item">
         <summary class="faq__question">Есть ли гарантия на товары?</summary>
-        <div class="faq__answer">
-          На все товары действует гарантия производителя от 6 месяцев до 3 лет — точный срок указан в характеристиках товара.
-        </div>
+        <div class="faq__answer">На все товары действует гарантия производителя от 6 месяцев до 3 лет — точный срок указан в характеристиках товара.</div>
       </details>
 
       <details class="faq__item">
         <summary class="faq__question">Можно ли оплатить заказ при получении?</summary>
-        <div class="faq__answer">
-          Да, доступна оплата наличными или картой при получении в пункте выдачи. Также можно оплатить онлайн при оформлении заказа.
-        </div>
+        <div class="faq__answer">Да, доступна оплата наличными или картой при получении в пункте выдачи. Также можно оплатить онлайн при оформлении заказа.</div>
       </details>
 
       <details class="faq__item">
         <summary class="faq__question">Как связаться с поддержкой?</summary>
-        <div class="faq__answer">
-          Позвоните по телефону +7 (900) 000-00-00 или напишите на info@example.com. Мы отвечаем в рабочие дни с 9:00 до 18:00.
-        </div>
+        <div class="faq__answer">Позвоните по телефону +7 (900) 000-00-00 или напишите на info@example.com. Мы отвечаем в рабочие дни с 9:00 до 18:00.</div>
       </details>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer py-4">
-  <div class="container text-center">
-    <p class="mb-1">&copy; 2026 SpruceMarket. Учебный проект.</p>
-    <p class="mb-0 small site-footer__text">«Фронтенд и бэкенд разработка» · Контрольная работа №2</p>
-  </div>
-</footer>
-
-<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true"
-     data-bs-backdrop="true" data-bs-keyboard="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="modal-title h5" id="contactModalLabel">Обратная связь</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
-      <div class="modal-body">
-        <form id="contact-form" data-validate data-success="Форма успешно принята" novalidate>
-          <div class="mb-3">
-            <label class="form-label" for="contact-name">Имя</label>
-            <input class="form-control" type="text" id="contact-name" name="name" minlength="2" required>
-            <div class="invalid-feedback">Введите имя: минимум 2 символа.</div>
-          </div>
+    </section>
+  </main>
 
-          <div class="mb-3">
-            <label class="form-label" for="contact-email">Почта</label>
-            <input class="form-control" type="email" id="contact-email" name="email" placeholder="example@mail.ru" required>
-            <div class="invalid-feedback">Введите корректный адрес почты.</div>
-          </div>
+  <footer class="site-footer" id="contacts">
+    <div class="container site-footer__inner">
+      <p class="site-footer__text">&copy; 2026 SpruceMarket. Учебный проект.</p>
+      <p class="site-footer__text">«Фронтенд и бэкенд разработка» · КР №3</p>
+    </div>
+  </footer>
 
-          <div class="mb-3">
-            <label class="form-label" for="contact-phone">Телефон</label>
-            <input class="form-control" type="tel" id="contact-phone" name="phone"
-                   placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
-            <div class="invalid-feedback">Формат номера: +7 (900) 000-00-00</div>
-          </div>
-          <div class="mb-3">
-            <label class="form-label" for="contact-comment">Комментарий (текст заявки)</label>
-            <textarea class="form-control" id="contact-comment" name="comment" rows="3" minlength="10" required></textarea>
-            <div class="invalid-feedback">Опишите вопрос: минимум 10 символов.</div>
-          </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Вернуться наверх">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
 
-          <!-- НОВОЕ: оценка сайта -->
-          <div class="mb-3">
-            <span class="form-label d-block">Оцените удобство сайта</span>
-            <div class="rating" id="contact-rating" role="radiogroup" aria-label="Оценка удобства сайта от 1 до 5">
+  <dialog class="modal" id="contact-modal" aria-labelledby="contact-modal-title">
+    <div class="modal__header">
+      <h2 class="modal__title" id="contact-modal-title">Обратная связь</h2>
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <form class="form" id="contact-form" data-validate data-success="Форма успешно принята" novalidate>
+        <div class="form__field">
+          <label class="form__label" for="contact-name">Имя</label>
+          <input class="form__input" type="text" id="contact-name" name="name" minlength="2" required
+                 autocomplete="name" aria-describedby="contact-name-error">
+          <span class="form__error" id="contact-name-error">Введите имя: минимум 2 символа.</span>
+        </div>
+
+        <div class="form__field">
+          <label class="form__label" for="contact-email">Почта</label>
+          <input class="form__input" type="email" id="contact-email" name="email" placeholder="example@mail.ru" required
+                 autocomplete="email" aria-describedby="contact-email-error">
+          <span class="form__error" id="contact-email-error">Введите корректный адрес почты.</span>
+        </div>
+
+        <div class="form__field">
+          <label class="form__label" for="contact-phone">Телефон</label>
+          <input class="form__input" type="tel" id="contact-phone" name="phone" inputmode="tel"
+                 placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required
+                 autocomplete="tel" aria-describedby="contact-phone-error">
+          <span class="form__error" id="contact-phone-error">Формат номера: +7 (900) 000-00-00</span>
+        </div>
+
+        <div class="form__field">
+          <label class="form__label" for="contact-topic">Тема обращения</label>
+          <select class="form__select" id="contact-topic" name="topic">
+            <option value="order">Вопрос по заказу</option>
+            <option value="delivery">Доставка</option>
+            <option value="site">Работа сайта</option>
+          </select>
+        </div>
+
+        <div class="form__field form__field--wide">
+          <label class="form__label" for="contact-comment">Комментарий (текст заявки)</label>
+          <textarea class="form__textarea" id="contact-comment" name="comment" rows="3" minlength="10" required
+                    aria-describedby="contact-comment-error"></textarea>
+          <span class="form__error" id="contact-comment-error">Опишите вопрос: минимум 10 символов.</span>
+        </div>
+
+        <div class="form__field form__field--wide">
+          <span class="form__legend" id="contact-rating-label">Оцените удобство сайта</span>
+          <div class="rating" id="contact-rating" role="radiogroup" aria-labelledby="contact-rating-label">
               <button type="button" class="rating__star" data-value="1" role="radio" aria-checked="false" aria-label="1 из 5">
-                <i class="bi bi-star-fill"></i>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" fill="currentColor" stroke="none"/></svg>
               </button>
               <button type="button" class="rating__star" data-value="2" role="radio" aria-checked="false" aria-label="2 из 5">
-                <i class="bi bi-star-fill"></i>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" fill="currentColor" stroke="none"/></svg>
               </button>
               <button type="button" class="rating__star" data-value="3" role="radio" aria-checked="false" aria-label="3 из 5">
-                <i class="bi bi-star-fill"></i>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" fill="currentColor" stroke="none"/></svg>
               </button>
               <button type="button" class="rating__star" data-value="4" role="radio" aria-checked="false" aria-label="4 из 5">
-                <i class="bi bi-star-fill"></i>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" fill="currentColor" stroke="none"/></svg>
               </button>
               <button type="button" class="rating__star" data-value="5" role="radio" aria-checked="false" aria-label="5 из 5">
-                <i class="bi bi-star-fill"></i>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" fill="currentColor" stroke="none"/></svg>
               </button>
-            </div>
-            <input type="hidden" id="contact-rating-value" name="rating" value="">
-            <p class="rating__hint" id="contact-rating-hint" aria-live="polite"></p>
           </div>
+          <input type="hidden" id="contact-rating-value" name="rating" value="">
+          <p class="rating__hint" id="contact-rating-hint" aria-live="polite"></p>
+        </div>
 
-          <!-- НОВОЕ: источник -->
-          <div class="mb-3">
-            <span class="form-label d-block">Как вы о нас узнали?</span>
-            <div class="chips" id="contact-source" role="group" aria-label="Как вы о нас узнали">
-              <button type="button" class="chips__item" data-value="search">Поиск</button>
-              <button type="button" class="chips__item" data-value="social">Соцсети</button>
-              <button type="button" class="chips__item" data-value="friends">Друзья</button>
-              <button type="button" class="chips__item" data-value="ads">Реклама</button>
-              <button type="button" class="chips__item" data-value="random">Случайно</button>
-            </div>
-            <input type="hidden" id="contact-source-value" name="source" value="">
+        <div class="form__field form__field--wide">
+          <span class="form__legend" id="contact-source-label">Как вы о нас узнали?</span>
+          <div class="chips" id="contact-source" role="group" aria-labelledby="contact-source-label">
+              <button type="button" class="chips__item" data-value="search" aria-pressed="false">Поиск</button>
+              <button type="button" class="chips__item" data-value="social" aria-pressed="false">Соцсети</button>
+              <button type="button" class="chips__item" data-value="friends" aria-pressed="false">Друзья</button>
+              <button type="button" class="chips__item" data-value="ads" aria-pressed="false">Реклама</button>
+              <button type="button" class="chips__item" data-value="random" aria-pressed="false">Случайно</button>
           </div>
+          <input type="hidden" id="contact-source-value" name="source" value="">
+        </div>
 
-          <div class="mb-3 form-check">
-            <input class="form-check-input" type="checkbox" id="contact-agreement" name="agreement" required>
-            <label class="form-check-label" for="contact-agreement">Согласен на обработку персональных данных</label>
-            <div class="invalid-feedback">Необходимо ваше согласие.</div>
-          </div>
+        <div class="form__field form__field--wide">
+          <label class="form__check" for="contact-agreement">
+            <input type="checkbox" id="contact-agreement" name="agreement" required aria-describedby="contact-agreement-error">
+            <span>Согласен на обработку персональных данных</span>
+          </label>
+          <span class="form__error" id="contact-agreement-error">Необходимо ваше согласие.</span>
+        </div>
 
-          <button type="submit" class="btn btn-primary w-100">Отправить</button>
-        </form>
-      </div>
+        <button class="button button--primary button--block" type="submit">Отправить</button>
+      </form>
     </div>
+  </dialog>
+
+  <div class="toast" id="app-toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg class="icon toast__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>
+    <span class="toast__text" id="app-toast-text"></span>
+    <button class="toast__close" type="button" data-toast-close aria-label="Закрыть уведомление">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
-</div>
 
-<button type="button" class="back-to-top" id="backToTop" aria-label="Наверх"><i class="bi bi-arrow-up"></i></button>
-
-<div class="toast-container">
-  <div id="app-toast" class="toast" role="alert" aria-live="polite" aria-atomic="true">
-    <div class="d-flex align-items-center">
-      <div class="toast-body"><i class="bi bi-check2-circle me-2"></i><span id="app-toast-text"></span></div>
-      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть"></button>
-    </div>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/products.js"></script>
-<script src="js/cart.js"></script>
-<script src="js/main.js"></script>
 </body>
 </html>

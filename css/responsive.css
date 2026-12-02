@@ -1,0 +1,203 @@
+/*
+Адаптивные стили для контрольной работы №3.
+Подход: Mobile First.
+Базовые стили рассчитаны на мобильный экран.
+Расширения добавляются через min-width медиазапросы.
+
+Контрольные ширины: 360px, 430px, 768px, 1024px, 1440px.
+Брейкпоинты: 480 / 640 / 768 / 900 / 1024 / 1280.
+Файл подключается после css/style.css и переопределяет раскладку.
+*/
+
+/* === 1. Базовые адаптивные правила === */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Страховка от горизонтального скролла; сама раскладка тоже не выходит за экран */
+body { overflow-x: hidden; }
+
+.container {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+}
+
+.section { padding-block: clamp(24px, 5vw, 64px); }
+
+/* Длинный текст не должен разрывать карточки и колонки */
+.product-card__title,
+.product-card__description,
+.product-detail__title,
+.reviews__text,
+.cart-item__title { overflow-wrap: anywhere; }
+
+.product-card,
+.catalog__products,
+.product-detail__info,
+.hero__content { min-width: 0; }
+
+/* Изображение hero на мобильном не растягивается шире 560px */
+.hero__media {
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+/* === 2. От 480px: крупные телефоны (например, 430px уже почти здесь) === */
+@media (min-width: 480px) {
+  .filters__options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form__actions > .button--block:only-child { grid-column: 1 / -1; }
+  .cart-item { flex-wrap: nowrap; }
+}
+
+/* === 3. От 640px: небольшой планшет — карточки в две колонки === */
+@media (min-width: 640px) {
+  .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .catalog__toolbar {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .product-card--related { flex-basis: 240px; }
+
+  .hero__actions .button { min-width: 200px; }
+}
+
+/* === 4. От 768px: планшет — горизонтальное меню, форма в две колонки === */
+@media (min-width: 768px) {
+  :root { --header-h: 72px; }
+
+  /* Навигация перестраивается из колонки в строку */
+  .site-header__toggler { display: none; }
+
+  .site-nav {
+    display: block;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    background: none;
+    border-bottom: 0;
+    box-shadow: none;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav__link,
+  .site-nav__cart { padding: 8px 12px; }
+
+  /* В горизонтальном меню корзина — только иконка со счётчиком */
+  .site-nav__cart-label { display: none; }
+
+  .site-nav__link--active {
+    background-color: transparent;
+    box-shadow: inset 0 -2px 0 var(--color-accent-hover);
+    border-radius: 0;
+  }
+
+  /* Преимущества и отзывы — в несколько колонок */
+  .features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .reviews__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Форма заявки: часть полей в две колонки, широкие — на всю строку */
+  .form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form__field--wide,
+  .form__actions,
+  .form > .button,
+  .form > .form__hint { grid-column: 1 / -1; }
+
+  /* Модальное окно шире, чтобы двухколоночная форма не сжималась */
+  .modal { width: min(100% - 48px, 640px); }
+
+  /* Уведомление уходит в правый верхний угол */
+  .toast {
+    left: auto;
+    right: var(--space-lg);
+    width: min(100% - 48px, 380px);
+  }
+
+  /* Фиксированная кнопка «Наверх» отодвигается от края */
+  .back-to-top {
+    right: var(--space-xl);
+    bottom: var(--space-xl);
+  }
+
+  .site-footer__inner { text-align: left; grid-template-columns: 1fr auto; align-items: center; }
+}
+
+/* === 5. От 900px: двухколоночные hero и карточка товара === */
+@media (min-width: 900px) {
+  .hero__inner { grid-template-columns: minmax(0, 1fr) minmax(320px, 520px); }
+  .hero__media { max-width: none; margin-inline: 0; }
+
+  .product-detail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+
+  .contacts { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+}
+
+/* === 6. От 1024px: desktop — боковой фильтр и три карточки в ряд === */
+@media (min-width: 1024px) {
+  .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .catalog {
+    grid-template-columns: var(--filters-width) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .catalog__filters {
+    order: initial;
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-md));
+  }
+
+  .filters__options { grid-template-columns: 1fr; }
+
+  /* Корзина и форма оформления заказа рядом */
+  .order-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-xl); }
+
+  /* В форме оформления заказа колонки уже узкие — поля снова в одну колонку */
+  .order-layout__form .form { grid-template-columns: 1fr; }
+}
+
+/* === 7. От 1280px: широкий desktop — четыре карточки в каталоге === */
+@media (min-width: 1280px) {
+  .products-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* На главной показываются три хита — сетка остаётся трёхколоночной */
+  .products-grid--popular { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .reviews__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* === 8. Уважение к настройке «уменьшить движение» === */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .product-card:hover { transform: none; }
+}

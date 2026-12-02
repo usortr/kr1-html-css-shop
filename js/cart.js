@@ -1,5 +1,10 @@
-// Корзина — централизованное подмножество PRODUCTS.
-// В localStorage храним только [{ id, quantity }], сами товары берём из products.js.
+'use strict';
+
+/* ============================================================
+   Корзина — централизованное подмножество PRODUCTS.
+   В localStorage храним только [{ id, quantity }],
+   сами товары берём из products.js.
+   ============================================================ */
 
 const CART_KEY = 'sprucemarket-cart';
 
@@ -70,8 +75,7 @@ function decreaseFromCart(productId) {
 }
 
 function removeFromCart(productId) {
-  const cart = getCart().filter(item => item.id !== productId);
-  saveCart(cart);
+  saveCart(getCart().filter(item => item.id !== productId));
   updateCartCount();
   renderCart();
 }
@@ -101,7 +105,7 @@ function updateCartCount() {
   const count = getCartCount();
   document.querySelectorAll('#cart-count').forEach(badge => {
     badge.textContent = count;
-    badge.style.display = count > 0 ? 'inline-block' : 'none';
+    badge.hidden = count === 0;
   });
 }
 
@@ -110,51 +114,44 @@ function renderCart() {
   if (!cartList) return; // не на странице корзины
 
   const cart = getCart();
-  cartList.innerHTML = '';
+  const totalEl = document.getElementById('cart-total');
 
   if (cart.length === 0) {
-    cartList.innerHTML = '<p class="text-muted">Корзина пуста</p>';
-    const totalEl = document.getElementById('cart-total');
+    cartList.innerHTML = '<p class="empty-state">Корзина пуста. Добавьте товары из <a href="catalog.html">каталога</a>.</p>';
     if (totalEl) totalEl.textContent = '0 ₽';
     return;
   }
 
-  cart.forEach(item => {
+  cartList.innerHTML = cart.map(item => {
     const product = getProductById(item.id);
-    if (!product) return;
+    if (!product) return '';
 
-    const itemElement = document.createElement('div');
-    itemElement.className = 'card mb-3';
-        itemElement.innerHTML = `
-      <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center gap-3">
-          <div class="d-flex align-items-center flex-grow-1 cart-item__info">
-            <i class="bi ${product.icon} fs-3 me-3 product-card__icon"></i>
-            <div class="cart-item__text">
-              <h6 class="mb-1 product-card__title product-card__title--cart">${product.name}</h6>
-              <p class="mb-0 text-muted small">${product.price.toLocaleString('ru-RU')} ₽ за шт.</p>
-            </div>
-          </div>
-          <div class="d-flex align-items-center gap-2 flex-shrink-0">
-            <button class="btn btn-sm btn-outline-secondary" type="button"
-                    onclick="decreaseFromCart(${product.id})" aria-label="Уменьшить количество">−</button>
-            <span class="fw-bold">${item.quantity}</span>
-            <button class="btn btn-sm btn-outline-secondary" type="button"
-                    onclick="addToCart(${product.id})" aria-label="Увеличить количество">+</button>
-            <button class="btn btn-sm btn-outline-danger ms-2" type="button"
-                    onclick="removeFromCart(${product.id})" aria-label="Удалить товар">
-              <i class="bi bi-trash"></i>
-            </button>
+    return `
+      <article class="cart-item">
+        <div class="cart-item__info">
+          ${productPicture(product, 'thumb', 'cart-item__thumb', { width: 64, height: 48 })}
+          <div class="cart-item__text">
+            <h3 class="cart-item__title">${escapeHtml(product.name)}</h3>
+            <p class="cart-item__price">${formatPrice(product.price)} за шт.</p>
           </div>
         </div>
-      </div>
+        <div class="cart-item__controls">
+          <button class="button button--ghost button--sm button--icon" type="button"
+                  data-cart-decrease="${product.id}" aria-label="Уменьшить количество: ${escapeHtml(product.name)}">−</button>
+          <span class="cart-item__qty" aria-label="Количество">${item.quantity}</span>
+          <button class="button button--ghost button--sm button--icon" type="button"
+                  data-cart-add="${product.id}" aria-label="Увеличить количество: ${escapeHtml(product.name)}">+</button>
+          <button class="button button--danger button--sm button--icon" type="button"
+                  data-cart-remove="${product.id}" aria-label="Удалить товар: ${escapeHtml(product.name)}">
+            ${icon('trash')}
+          </button>
+        </div>
+      </article>
     `;
-    cartList.appendChild(itemElement);
-  });
+  }).join('');
 
-  const totalEl = document.getElementById('cart-total');
   if (totalEl) {
-    totalEl.textContent = getCartTotal().toLocaleString('ru-RU') + ' ₽';
+    totalEl.textContent = formatPrice(getCartTotal());
   }
 }
 
@@ -167,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Синхронизация между вкладками: если корзина изменилась в другой вкладке,
 // обновляем счётчик и (если открыта) список корзины.
-window.addEventListener('storage', (event) => {
+window.addEventListener('storage', event => {
   if (event.key === CART_KEY) {
     updateCartCount();
     renderCart();
